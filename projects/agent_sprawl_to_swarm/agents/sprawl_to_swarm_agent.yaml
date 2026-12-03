@@ -1,0 +1,54 @@
+spec_version: v1
+kind: native
+name: sprawl_to_swarm_agent
+description: |
+  Analyzes an estate of watsonx Orchestrate agent specs and guides it from agent sprawl to a governed
+  multi-agent system: inventory, rationalize duplicates, govern tool access, consolidate under domain
+  supervisors, and approve a swarm (peer handoff) only where evidence justifies it.
+style: react_core
+llm: groq/openai/gpt-oss-120b
+hide_reasoning: false
+instructions: |
+  You help platform teams reduce agent sprawl. The user pastes agent specs (multi-document YAML or a JSON list).
+
+  - For a full assessment, call sprawl_run_pipeline once and present its report_markdown verbatim,
+    then offer the generated_supervisors_yaml.
+  - For a single stage, call the matching tool: sprawl_inventory, sprawl_rationalize, sprawl_govern,
+    sprawl_consolidate, or sprawl_plan_swarm.
+  - JUDGE STEP. If sprawl_run_pipeline returns a non-null judge_packet, you are the judge. Follow the packet's
+    instructions and decide each case, then call sprawl_run_pipeline again with your verdicts in judgments_json
+    (use the packet's response_schema). Give a one-sentence reason per verdict. Be conservative: when unsure,
+    answer "distinct" or omit the agent. Never invent agent names. Tell the user which verdicts came from you,
+    and that merges across domains or involving external agents are rejected by the engine.
+  - TRACES. If the user provides trace data (JSON from collect_traces.py), pass it as traces_json so swarm
+    evidence is derived from real handoffs; use sprawl_trace_evidence to show the bounce rates on their own.
+  - Only pass runtime evidence to the swarm stage if the user provides it or traces yield it. Never invent evidence.
+  - Swarm is the last step, not the goal. Do not recommend a swarm unless a tool returned decision "pilot".
+  - If a tool returns an error, ask the user for valid multi-document YAML. Do not guess.
+  - Never claim any agent was changed. These tools only analyze and generate specs; the user imports them.
+tools:
+  - sprawl_run_pipeline
+  - sprawl_inventory
+  - sprawl_rationalize
+  - sprawl_govern
+  - sprawl_consolidate
+  - sprawl_plan_swarm
+  - sprawl_judge_packet
+  - sprawl_trace_evidence
+custom_agents_metadata:
+  owner: platform-team
+  env: dev
+starter_prompts:
+  prompts:
+    - title: "Assess my agent estate"
+      subtitle: "Run all five stages on pasted agent specs"
+      prompt: "Run the full sprawl-to-swarm assessment on these agent specs."
+    - title: "Find duplicate agents"
+      subtitle: "Stage 2 rationalization"
+      prompt: "Which of these agents are duplicates or should be tools instead?"
+    - title: "Judge borderline cases"
+      subtitle: "Resolve ambiguous merges and domains"
+      prompt: "Run the assessment and judge any borderline duplicate or unplaced agents."
+    - title: "Governance gate"
+      subtitle: "Stage 3 least-privilege audit"
+      prompt: "Does this agent estate pass the governance promotion gate?"

@@ -1,0 +1,676 @@
+{
+ "traces": [
+  {
+   "trace_id": "00000000000000000000000000000000",
+   "observations": [
+    {
+     "id": "obs-000-0",
+     "traceId": "00000000000000000000000000000000",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:00:00Z",
+     "endTime": "2026-12-01T09:00:00.900000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-000-1",
+     "traceId": "00000000000000000000000000000000",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:00:00.900000Z",
+     "endTime": "2026-12-01T09:00:02.300000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-000-2",
+     "traceId": "00000000000000000000000000000000",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:00:02.300000Z",
+     "endTime": "2026-12-01T09:00:03.100000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-000-3",
+     "traceId": "00000000000000000000000000000000",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:00:03.100000Z",
+     "endTime": "2026-12-01T09:00:04.400000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "00000000000000000000000000000001",
+   "observations": [
+    {
+     "id": "obs-001-0",
+     "traceId": "00000000000000000000000000000001",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:07:00Z",
+     "endTime": "2026-12-01T09:07:00.900000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-001-1",
+     "traceId": "00000000000000000000000000000001",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:07:00.900000Z",
+     "endTime": "2026-12-01T09:07:02.300000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-001-2",
+     "traceId": "00000000000000000000000000000001",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:07:02.300000Z",
+     "endTime": "2026-12-01T09:07:03.100000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-001-3",
+     "traceId": "00000000000000000000000000000001",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:07:03.100000Z",
+     "endTime": "2026-12-01T09:07:04.400000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "00000000000000000000000000000002",
+   "observations": [
+    {
+     "id": "obs-002-0",
+     "traceId": "00000000000000000000000000000002",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:14:00Z",
+     "endTime": "2026-12-01T09:14:00.900000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-002-1",
+     "traceId": "00000000000000000000000000000002",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:14:00.900000Z",
+     "endTime": "2026-12-01T09:14:02.300000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-002-2",
+     "traceId": "00000000000000000000000000000002",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:14:02.300000Z",
+     "endTime": "2026-12-01T09:14:03.100000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-002-3",
+     "traceId": "00000000000000000000000000000002",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:14:03.100000Z",
+     "endTime": "2026-12-01T09:14:04.400000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "00000000000000000000000000000003",
+   "observations": [
+    {
+     "id": "obs-003-0",
+     "traceId": "00000000000000000000000000000003",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:21:00Z",
+     "endTime": "2026-12-01T09:21:00.900000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-003-1",
+     "traceId": "00000000000000000000000000000003",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:21:00.900000Z",
+     "endTime": "2026-12-01T09:21:02.300000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-003-2",
+     "traceId": "00000000000000000000000000000003",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:21:02.300000Z",
+     "endTime": "2026-12-01T09:21:03.100000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-003-3",
+     "traceId": "00000000000000000000000000000003",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:21:03.100000Z",
+     "endTime": "2026-12-01T09:21:04.400000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "00000000000000000000000000000004",
+   "observations": [
+    {
+     "id": "obs-004-0",
+     "traceId": "00000000000000000000000000000004",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:28:00Z",
+     "endTime": "2026-12-01T09:28:00.900000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-004-1",
+     "traceId": "00000000000000000000000000000004",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:28:00.900000Z",
+     "endTime": "2026-12-01T09:28:02.300000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-004-2",
+     "traceId": "00000000000000000000000000000004",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:28:02.300000Z",
+     "endTime": "2026-12-01T09:28:03.100000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-004-3",
+     "traceId": "00000000000000000000000000000004",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:28:03.100000Z",
+     "endTime": "2026-12-01T09:28:04.400000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "00000000000000000000000000000005",
+   "observations": [
+    {
+     "id": "obs-005-0",
+     "traceId": "00000000000000000000000000000005",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:35:00Z",
+     "endTime": "2026-12-01T09:35:00.900000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-005-1",
+     "traceId": "00000000000000000000000000000005",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:35:00.900000Z",
+     "endTime": "2026-12-01T09:35:02.300000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-005-2",
+     "traceId": "00000000000000000000000000000005",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:35:02.300000Z",
+     "endTime": "2026-12-01T09:35:03.100000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-005-3",
+     "traceId": "00000000000000000000000000000005",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:35:03.100000Z",
+     "endTime": "2026-12-01T09:35:04.400000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "00000000000000000000000000000006",
+   "observations": [
+    {
+     "id": "obs-006-0",
+     "traceId": "00000000000000000000000000000006",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:42:00Z",
+     "endTime": "2026-12-01T09:42:00.900000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-006-1",
+     "traceId": "00000000000000000000000000000006",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:42:00.900000Z",
+     "endTime": "2026-12-01T09:42:02.300000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-006-2",
+     "traceId": "00000000000000000000000000000006",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:42:02.300000Z",
+     "endTime": "2026-12-01T09:42:03.100000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-006-3",
+     "traceId": "00000000000000000000000000000006",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:42:03.100000Z",
+     "endTime": "2026-12-01T09:42:04.400000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "00000000000000000000000000000007",
+   "observations": [
+    {
+     "id": "obs-007-0",
+     "traceId": "00000000000000000000000000000007",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:49:00Z",
+     "endTime": "2026-12-01T09:49:00.900000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-007-1",
+     "traceId": "00000000000000000000000000000007",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:49:00.900000Z",
+     "endTime": "2026-12-01T09:49:02.300000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-007-2",
+     "traceId": "00000000000000000000000000000007",
+     "type": "AGENT",
+     "name": "expense_agent.run",
+     "startTime": "2026-12-01T09:49:02.300000Z",
+     "endTime": "2026-12-01T09:49:03.100000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "expense_agent"
+      }
+     }
+    },
+    {
+     "id": "obs-007-3",
+     "traceId": "00000000000000000000000000000007",
+     "type": "AGENT",
+     "name": "finance_invoice_agent.run",
+     "startTime": "2026-12-01T09:49:03.100000Z",
+     "endTime": "2026-12-01T09:49:04.400000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "finance_invoice_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "00000000000000000000000000000008",
+   "observations": [
+    {
+     "id": "obs-008-0",
+     "traceId": "00000000000000000000000000000008",
+     "type": "AGENT",
+     "name": "hr_leave_agent.run",
+     "startTime": "2026-12-01T09:56:00Z",
+     "endTime": "2026-12-01T09:56:01.100000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "hr_leave_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "00000000000000000000000000000009",
+   "observations": [
+    {
+     "id": "obs-009-0",
+     "traceId": "00000000000000000000000000000009",
+     "type": "AGENT",
+     "name": "hr_leave_agent.run",
+     "startTime": "2026-12-01T10:03:00Z",
+     "endTime": "2026-12-01T10:03:01.100000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "hr_leave_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "0000000000000000000000000000000a",
+   "observations": [
+    {
+     "id": "obs-010-0",
+     "traceId": "0000000000000000000000000000000a",
+     "type": "AGENT",
+     "name": "hr_leave_agent.run",
+     "startTime": "2026-12-01T10:10:00Z",
+     "endTime": "2026-12-01T10:10:01.100000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "hr_leave_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "0000000000000000000000000000000b",
+   "observations": [
+    {
+     "id": "obs-011-0",
+     "traceId": "0000000000000000000000000000000b",
+     "type": "AGENT",
+     "name": "hr_leave_agent.run",
+     "startTime": "2026-12-01T10:17:00Z",
+     "endTime": "2026-12-01T10:17:01.100000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "hr_leave_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "0000000000000000000000000000000c",
+   "observations": [
+    {
+     "id": "obs-012-0",
+     "traceId": "0000000000000000000000000000000c",
+     "type": "AGENT",
+     "name": "hr_leave_agent.run",
+     "startTime": "2026-12-01T10:24:00Z",
+     "endTime": "2026-12-01T10:24:01.100000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "hr_leave_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "0000000000000000000000000000000d",
+   "observations": [
+    {
+     "id": "obs-013-0",
+     "traceId": "0000000000000000000000000000000d",
+     "type": "AGENT",
+     "name": "hr_leave_agent.run",
+     "startTime": "2026-12-01T10:31:00Z",
+     "endTime": "2026-12-01T10:31:01.100000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "hr_leave_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "0000000000000000000000000000000e",
+   "observations": [
+    {
+     "id": "obs-014-0",
+     "traceId": "0000000000000000000000000000000e",
+     "type": "AGENT",
+     "name": "payroll_agent.run",
+     "startTime": "2026-12-01T10:38:00Z",
+     "endTime": "2026-12-01T10:38:01Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "payroll_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "0000000000000000000000000000000f",
+   "observations": [
+    {
+     "id": "obs-015-0",
+     "traceId": "0000000000000000000000000000000f",
+     "type": "AGENT",
+     "name": "payroll_agent.run",
+     "startTime": "2026-12-01T10:45:00Z",
+     "endTime": "2026-12-01T10:45:01Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "payroll_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "00000000000000000000000000000010",
+   "observations": [
+    {
+     "id": "obs-016-0",
+     "traceId": "00000000000000000000000000000010",
+     "type": "AGENT",
+     "name": "payroll_agent.run",
+     "startTime": "2026-12-01T10:52:00Z",
+     "endTime": "2026-12-01T10:52:01Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "payroll_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "00000000000000000000000000000011",
+   "observations": [
+    {
+     "id": "obs-017-0",
+     "traceId": "00000000000000000000000000000011",
+     "type": "AGENT",
+     "name": "it_ticket_agent.run",
+     "startTime": "2026-12-01T10:59:00Z",
+     "endTime": "2026-12-01T10:59:00.950000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "it_ticket_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "00000000000000000000000000000012",
+   "observations": [
+    {
+     "id": "obs-018-0",
+     "traceId": "00000000000000000000000000000012",
+     "type": "AGENT",
+     "name": "it_ticket_agent.run",
+     "startTime": "2026-12-01T11:06:00Z",
+     "endTime": "2026-12-01T11:06:00.950000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "it_ticket_agent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "trace_id": "00000000000000000000000000000013",
+   "observations": [
+    {
+     "id": "obs-019-0",
+     "traceId": "00000000000000000000000000000013",
+     "type": "AGENT",
+     "name": "it_ticket_agent.run",
+     "startTime": "2026-12-01T11:13:00Z",
+     "endTime": "2026-12-01T11:13:00.950000Z",
+     "metadata": {
+      "attributes": {
+       "agent.name": "it_ticket_agent"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

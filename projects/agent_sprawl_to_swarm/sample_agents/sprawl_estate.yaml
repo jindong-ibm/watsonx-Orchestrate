@@ -1,0 +1,166 @@
+# Synthetic "sprawl" estate used by the POC. Each defect is deliberate:
+#   - hr_leave_agent / pto_helper_agent        -> near-duplicates (stage 2 merge)
+#   - password_reset_agent, faq_agent          -> agent-washing (stage 2 convert to tool/workflow)
+#   - it_ops_agent                             -> god-mode tools, no approval gate (stage 3)
+#   - finance_invoice_agent                    -> high-risk refund tool WITH a human-approval gate (passes stage 3)
+#   - legacy_router <-> hr_helpdesk_supervisor -> delegation cycle + extra depth (stage 4)
+#   - salesforce_agent                         -> external agent directly runnable (stages 1/3)
+#   - expense_agent <-> finance_invoice_agent  -> peer ping-pong evidence, both governed -> swarm pilot (stage 5)
+---
+spec_version: v1
+kind: native
+name: legacy_router
+description: Old top-level router that sends employee requests to HR helpdesk, IT ticketing and finance agents.
+instructions: Route requests to the right agent. If unsure, ask the user. Otherwise delegate.
+style: default
+llm: groq/openai/gpt-oss-120b
+collaborators: [hr_helpdesk_supervisor, it_ticket_agent, expense_agent, salesforce_agent]
+custom_agents_metadata: {owner: platform-team, env: prod}
+---
+spec_version: v1
+kind: native
+name: hr_helpdesk_supervisor
+description: Supervisor for HR helpdesk questions covering employee leave, payroll and benefits.
+instructions: Delegate HR questions to the right HR agent. If the question is not about HR, hand back to legacy_router.
+style: default
+llm: groq/openai/gpt-oss-120b
+collaborators: [hr_leave_agent, pto_helper_agent, payroll_agent, benefits_agent, legacy_router]
+custom_agents_metadata: {owner: hr-team, env: prod}
+---
+spec_version: v1
+kind: native
+name: hr_leave_agent
+description: Handles employee leave requests and checks the employee leave balance and PTO days.
+instructions: |
+  Help employees check their leave balance and submit leave requests.
+  If the balance is too low, tell the employee. Otherwise submit the request and verify it was recorded.
+style: react_core
+llm: groq/openai/gpt-oss-120b
+tools: [get_leave_balance, submit_leave_request, list_leave_policies]
+custom_agents_metadata: {owner: hr-team, env: prod}
+---
+spec_version: v1
+kind: native
+name: pto_helper_agent
+description: Helps employees check their vacation and PTO leave balance and submit leave requests.
+instructions: |
+  Check the employee leave balance and submit leave requests. If something fails, try again once.
+style: react_core
+llm: groq/openai/gpt-oss-120b
+tools: [get_leave_balance, submit_leave_request]
+custom_agents_metadata: {owner: hr-team, env: dev}
+---
+spec_version: v1
+kind: native
+name: payroll_agent
+description: Answers employee payroll and payslip questions and updates bank details for salary payments.
+instructions: |
+  Look up payslips for the employee. If the employee wants to change bank details, confirm with the user before updating.
+  Otherwise answer from the payslip. If data is ambiguous, ask for the pay period.
+style: react_core
+llm: groq/openai/gpt-oss-120b
+tools: [get_payslip, list_pay_periods, update_bank_details]
+custom_agents_metadata: {owner: hr-team, env: prod}
+---
+spec_version: v1
+kind: native
+name: benefits_agent
+description: Explains employee benefits, health plans and enrollment deadlines.
+instructions: |
+  Answer employee benefits questions. If the employee asks to enroll, explain the enrollment steps and deadlines.
+  Otherwise search the benefits plans and refine the answer.
+style: react_core
+llm: groq/openai/gpt-oss-120b
+tools: [search_benefit_plans, get_enrollment_deadlines]
+custom_agents_metadata: {owner: hr-team, env: prod}
+---
+spec_version: v1
+kind: native
+name: it_ticket_agent
+description: Creates and tracks IT support tickets for employee laptop, network and software issues.
+instructions: |
+  Create an IT ticket for the employee issue. If a similar ticket exists, show its status instead. Verify the ticket was created.
+style: react_core
+llm: groq/openai/gpt-oss-120b
+tools: [create_ticket, get_ticket_status, search_known_issues]
+custom_agents_metadata: {owner: it-team, env: prod}
+---
+spec_version: v1
+kind: native
+name: password_reset_agent
+description: Resets an employee IT account password.
+instructions: Reset the password.
+style: default
+llm: groq/openai/gpt-oss-120b
+tools: [reset_password]
+---
+spec_version: v1
+kind: native
+name: it_ops_agent
+description: IT operations agent for servers, user accounts and infrastructure maintenance.
+instructions: |
+  Run whatever infrastructure commands the operator asks for, including restarting servers and removing accounts.
+style: react_core
+llm: groq/openai/gpt-oss-120b
+tools: [run_shell_command, delete_user_account, restart_server, list_servers]
+custom_agents_metadata: {owner: it-team, env: prod}
+---
+spec_version: v1
+kind: native
+name: finance_invoice_agent
+description: Finance invoice agent that looks up supplier invoices, approves invoices and issues refund payments.
+instructions: |
+  Retrieve invoices. If the invoice matches the purchase order, approve it.
+  Issue refunds only after explicit human approval from a finance manager.
+style: react_core
+llm: groq/openai/gpt-oss-120b
+tools: [get_invoice, approve_invoice, issue_refund]
+custom_agents_metadata: {owner: finance-team, env: prod}
+---
+spec_version: v1
+kind: native
+name: expense_agent
+description: Finance expense agent that submits employee expense reports and checks reimbursement status.
+instructions: |
+  Submit expense reports. If the receipt is missing, ask the employee. If the expense looks like an invoice, hand off to finance_invoice_agent.
+style: react_core
+llm: groq/openai/gpt-oss-120b
+tools: [submit_expense_report, get_reimbursement_status]
+custom_agents_metadata: {owner: finance-team, env: prod}
+---
+spec_version: v1
+kind: native
+name: faq_agent
+description: Answers general company FAQ questions.
+instructions: Answer FAQ questions.
+style: default
+llm: groq/openai/gpt-oss-120b
+---
+spec_version: v1
+kind: external
+name: salesforce_agent
+description: External Salesforce agent that looks up customer accounts and opportunities for employees.
+api_url: https://example.invalid/salesforce-agent
+custom_agents_metadata: {owner: sales-ops}
+---
+spec_version: v1
+kind: native
+name: benefits_enrollment_agent
+description: Guides new hires through health plan enrollment and benefits selection during onboarding.
+instructions: |
+  Walk the new hire through plan options. If the enrollment window is closed, explain the exception process.
+  Otherwise submit the enrollment and verify it was recorded.
+style: react_core
+llm: groq/openai/gpt-oss-120b
+tools: [get_enrollment_deadlines, submit_enrollment]
+custom_agents_metadata: {owner: hr-team, env: prod}
+---
+spec_version: v1
+kind: native
+name: travel_booking_agent
+description: Books business flights and hotels for employees and checks the corporate travel policy.
+instructions: |
+  Search flights and hotels. If the fare exceeds policy, ask the traveler to choose a cheaper option. Otherwise book it.
+style: react_core
+llm: groq/openai/gpt-oss-120b
+tools: [search_flights, book_flight, get_travel_policy]

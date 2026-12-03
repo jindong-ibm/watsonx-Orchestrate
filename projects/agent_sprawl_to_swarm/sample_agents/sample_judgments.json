@@ -1,0 +1,41 @@
+{
+ "merge": [
+  {
+   "agents": [
+    "benefits_agent",
+    "benefits_enrollment_agent"
+   ],
+   "verdict": "duplicate",
+   "survivor": "benefits_agent",
+   "reason": "Both answer benefits and enrollment questions for employees; one agent with both tools routes fine."
+  },
+  {
+   "agents": [
+    "payroll_agent",
+    "finance_invoice_agent"
+   ],
+   "verdict": "duplicate",
+   "reason": "Both handle payments."
+  },
+  {
+   "agents": [
+    "salesforce_agent",
+    "travel_booking_agent"
+   ],
+   "verdict": "duplicate",
+   "reason": "Both are lookups."
+  }
+ ],
+ "cluster": [
+  {
+   "agent": "travel_booking_agent",
+   "domain": "Finance",
+   "reason": "Travel is booked and reconciled against expense policy."
+  },
+  {
+   "agent": "ghost_agent",
+   "domain": "finance",
+   "reason": "Not in the estate."
+  }
+ ]
+}

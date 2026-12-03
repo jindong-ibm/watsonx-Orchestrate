@@ -1,0 +1,15 @@
+[
+  {
+    "agents": ["expense_agent", "finance_invoice_agent"],
+    "kind": "bounce",
+    "traces": 40,
+    "bounce_traces": 14,
+    "bounce_rate": 0.35,
+    "symptom": "peer handoff round trip: 35% of turns bounce between the two agents via the supervisor"
+  },
+  {
+    "agents": ["hr_leave_agent", "payroll_agent"],
+    "kind": "misroute",
+    "symptom": "misrouted requests from the supervisor"
+  }
+]
