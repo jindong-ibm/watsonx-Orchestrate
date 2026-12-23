@@ -37,11 +37,16 @@ Requirements:
 - Handle invalid inputs and boundary conditions.
 - Avoid unnecessary dependencies.
 - Do not modify unrelated files.
-- Create test coverage for the feature and APIs
 
 Please explain the implementation and its complexity after making the changes.
 
-## 4. Review AI-generated code
+## 4. Generate test coverage
+
+1. Write the basic functional test following existing project test harness.
+2. Write boundary-condition test.
+3. Write additional edge cases.
+
+## 5. Review AI-generated code
 
 Please review the implementation as a senior software engineer.
 
@@ -57,7 +62,7 @@ Look for:
 
 Do not rewrite the entire implementation. Identify specific issues and recommend targeted improvements.
 
-## 5. Debug a failing test
+## 6. Debug a failing test
 
 The following test is failing: [test name].
 
