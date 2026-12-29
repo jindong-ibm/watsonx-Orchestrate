@@ -185,6 +185,7 @@ Please review the implementation as a senior software engineer.
 Look for:
 - Incorrect logic and edge cases.
 - Data structure and algorithm efficiency.
+- Formatting and type checks, secret scanning.
 - Time and space complexity.
 - Concurrency and thread-safety issues, if applicable.
 - Resource management and error handling.
