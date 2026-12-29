@@ -188,7 +188,8 @@ Look for:
 - Time and space complexity.
 - Concurrency and thread-safety issues, if applicable.
 - Resource management and error handling.
-- Security concerns.
+- Security concerns, linting errors.
+- Review the modified files for unrelated changes.
 - Maintainability and unnecessary complexity.
 - Missing tests.
 
