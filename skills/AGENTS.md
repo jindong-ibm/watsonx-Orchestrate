@@ -184,12 +184,13 @@ Please review the implementation as a senior software engineer.
 
 Look for:
 - Incorrect logic and edge cases.
-- Data structure and algorithm efficiency.
+- Data structure and algorithm efficiency. For example, is there I/O inside a loop?
 - Formatting and type checks, secret scanning.
 - Time and space complexity.
+- The boundary values, empty, maximum and negative, and which time zones apply?
 - Concurrency and thread-safety issues, if applicable.
-- Resource management and error handling.
-- Security concerns, linting errors.
+- Resource management and error handling. For example, do error paths return errors, or swallow them and return success? What happens on timeout, retry and partial failure?
+- Security concerns, linting errors. For example, is authorization checked on the new endpoint?
 - Review the modified files for unrelated changes.
 - Maintainability and unnecessary complexity.
 - Missing tests.
